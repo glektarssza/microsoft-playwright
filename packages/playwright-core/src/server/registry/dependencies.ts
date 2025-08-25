@@ -203,7 +203,6 @@ export async function validateDependenciesLinux(sdkLanguage: string, linuxLddDir
   if (!missingDeps.size)
     return;
   const allMissingDeps = new Set(missingDeps);
-  // Check Ubuntu version.
   const missingPackages = new Set();
 
   const libraryToPackageNameMapping = deps[hostPlatform] ? {
