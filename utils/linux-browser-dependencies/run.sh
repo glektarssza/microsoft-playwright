@@ -25,8 +25,8 @@ function cleanup() {
   rm -f "playwright-core.tar.gz"
 }
 
-trap 'cleanup; cd $(pwd -P)' EXIT
-cd "$(dirname "$0")"
+trap 'cleanup; popd || exit' EXIT
+pushd "$(dirname "$0")" || exit 1
 
 # We rely on `./playwright-core.tar.gz` to download browsers into the docker
 # image.
