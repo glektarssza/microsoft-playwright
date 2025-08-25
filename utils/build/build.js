@@ -44,6 +44,7 @@ const { build, context } = require('esbuild');
  * @typedef {BaseOnChange & {
  *  command: string;
  *  args?: string[];
+ *  once?: boolean;
  * }} CommandOnChange
  */
 
@@ -68,6 +69,7 @@ const watchMode = process.argv.slice(2).includes('--watch');
 const withSourceMaps = watchMode;
 const disableInstall = process.argv.slice(2).includes('--disable-install');
 const explicitInstall = process.argv.slice(2).includes("--install-browsers");
+const installBrowserDeps = process.argv.slice(2).includes("--install-browser-deps");
 const ROOT = path.join(__dirname, '..', '..');
 
 /**
@@ -107,6 +109,7 @@ class ProgramStep extends Step {
    *   command: string,
    *   args: string[],
    *   shell: boolean,
+   *   once?: boolean,
    *   env?: NodeJS.ProcessEnv,
    *   cwd?: string,
    *   concurrent?: boolean,
@@ -115,11 +118,16 @@ class ProgramStep extends Step {
   constructor(options) {
     super(options);
     this._options = options;
+    this._state = {
+      hasRunOnce: false
+    };
   }
 
   /** @override */
   async run() {
     const step = this._options;
+    if (step.once && this._state.hasRunOnce)
+      return;
     console.log(`==== Running ${step.command} ${step.args.join(' ')} in ${step.cwd || process.cwd()}`);
     const child = child_process.spawn(step.command, step.args, {
       stdio: 'inherit',
@@ -136,10 +144,12 @@ class ProgramStep extends Step {
     });
     return new Promise((resolve, reject) => {
       child.on('close', (code, signal) => {
-        if (code || signal)
+        if (code || signal) {
           reject(new Error(`'${step.command} ${step.args.join(' ')}' exited with code ${code}, signal ${signal}`));
-        else
-          resolve({ });
+        } else {
+          this._state.hasRunOnce = true;
+          resolve({});
+        }
       });
     });
   }
@@ -151,7 +161,7 @@ class ProgramStep extends Step {
 async function runOnChangeStep(onChange) {
   const step = ('script' in onChange)
     ? new ProgramStep({ command: 'node', args: [filePath(onChange.script)], shell: false })
-    : new ProgramStep({ command: onChange.command, args: onChange.args || [], shell: true, cwd: onChange.cwd });
+    : new ProgramStep({ command: onChange.command, once: onChange.once, args: onChange.args || [], shell: true, cwd: onChange.cwd });
   await step.run();
 }
 
@@ -660,6 +670,16 @@ if (explicitInstall) {
     inputs: ["packages/playwright-core/browsers.json"],
     command: "npx",
     args: ["playwright", "install"],
+  });
+}
+
+if (installBrowserDeps) {
+  // Update system-level browser dependencies
+  onChanges.push({
+    inputs: ["packages/playwright-core/browsers.json"],
+    command: "npx",
+    args: ["playwright", "install-deps"],
+    once: true
   });
 }
 
