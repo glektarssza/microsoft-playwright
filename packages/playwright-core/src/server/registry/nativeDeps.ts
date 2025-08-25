@@ -1,24 +1,206 @@
 /**
  * Copyright (c) Microsoft Corporation.
  *
- * Licensed under the Apache License, Version 2.0 (the 'License");
+ * Licensed under the Apache License, Version 2.0 (the 'License');
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
  * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
+ * distributed under the License is distributed on an 'AS IS' BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
 
 // - This file is used to execute 'npx playwright install-deps'
-// - The reverse mappings "lib2package" are generated with the following script:
+// - The reverse mappings 'lib2package' are generated with the following script:
 //     ./utils/linux-browser-dependencies/run.sh ubuntu:20.04
 
 export const deps: any = {
+  'arch-linux': {
+    chromium: [
+      'ttf-liberation',
+      'alsa-lib',
+      'at-spi2-core',
+      'cairo',
+      'libcups',
+      'dbus',
+      'libdrm',
+      'libglvnd',
+      'mesa',
+      'glibc',
+      'gtk3',
+      'nspr',
+      'nss',
+      'pango',
+      'libx11',
+      'libxcb',
+      'libxcomposite',
+      'libxdamage',
+      'libxext',
+      'libxfixes',
+      'libxrandr',
+      'libxshmfence',
+    ],
+    firefox: [
+      'ffmpeg',
+      'at-spi2-core',
+      'cairo',
+      'dbus',
+      'fontconfig',
+      'freetype2',
+      'gdk-pixbuf2',
+      'glibc',
+      'gtk3',
+      'pango',
+      'libx11',
+      'libxcb',
+      'libxcomposite',
+      'libxcursor',
+      'libxdamage',
+      'libxext',
+      'libxfixes',
+      'libxi',
+      'libxrender',
+      'libxt',
+      'libxtst',
+    ],
+    webkit: [
+      'enchant',
+      'flite',
+      'x264',
+      'at-spi2-core',
+      'cairo',
+      'libglvnd',
+      'libepoxy',
+      'libevdev',
+      'fontconfig',
+      'freetype2',
+      'gdk-pixbuf2',
+      'glibc',
+      'gtk3',
+      'libgudev',
+      'harfbuzz',
+      'hyphen',
+      'icu',
+      'libjpeg-turbo',
+      'libnghttp2',
+      'libnotify',
+      'openjpeg2',
+      'opus',
+      'pango',
+      'libpng',
+      'libsecret',
+      'libvpx',
+      'wayland',
+      'libwebp',
+      'woff2',
+      'libx11',
+      'libxcomposite',
+      'libxdamage',
+      'libxkbcommon',
+      'libxml2',
+      'libxslt',
+      'gcc-libs',
+      'libevent',
+    ],
+    lib2package: {
+      'libflite.so.1': 'flite',
+      'libflite_usenglish.so.1': 'flite',
+      'libflite_cmu_grapheme_lang.so.1': 'flite',
+      'libflite_cmu_grapheme_lex.so.1': 'flite',
+      'libflite_cmu_indic_lang.so.1': 'flite',
+      'libflite_cmu_indic_lex.so.1': 'flite',
+      'libflite_cmulex.so.1': 'flite',
+      'libflite_cmu_time_awb.so.1': 'flite',
+      'libflite_cmu_us_awb.so.1': 'flite',
+      'libflite_cmu_us_kal16.so.1': 'flite',
+      'libflite_cmu_us_kal.so.1': 'flite',
+      'libflite_cmu_us_rms.so.1': 'flite',
+      'libflite_cmu_us_slt.so.1': 'flite',
+      'libx264.so': 'x264',
+      'libasound.so.2': 'alsa-lib',
+      'libatk-1.0.so.0': 'at-spi2-core',
+      'libatk-bridge-2.0.so.0': 'at-spi2-core',
+      'libatspi.so.0': 'at-spi2-core',
+      'libcairo-gobject.so.2': 'cairo',
+      'libcairo.so.2': 'cairo',
+      'libcups.so.2': 'libcups',
+      'libdbus-1.so.3': 'dbus',
+      'libdbus-glib-1.so.2': 'dbus-glib',
+      'libdrm.so.2': 'libdrm',
+      'libEGL.so.1': 'libglvnd',
+      'libenchant.so.1': 'libenchant1c2a',
+      'libevdev.so.2': 'libevdev2',
+      'libepoxy.so.0': 'libepoxy',
+      'libfontconfig.so.1': 'fontconfig',
+      'libfreetype.so.6': 'freetype2',
+      'libgbm.so.1': 'mesa',
+      'libgdk_pixbuf-2.0.so.0': 'gdk-pixbuf2',
+      'libgdk-3.so.0': 'gtk3',
+      'libgdk-x11-2.0.so.0': 'gtk2',
+      'libgio-2.0.so.0': 'glib2',
+      'libGL.so.1': 'libglvnd',
+      'libGLESv2.so.2': 'libglvnd',
+      'libglib-2.0.so.0': 'glib2',
+      'libgmodule-2.0.so.0': 'glib2',
+      'libgobject-2.0.so.0': 'glib2',
+      'libgthread-2.0.so.0': 'glib2',
+      'libgtk-3.so.0': 'gtk3',
+      'libgtk-x11-2.0.so.0': 'gtk2',
+      'libgudev-1.0.so.0': 'libgudev',
+      'libharfbuzz-icu.so.0': 'harfbuzz-icu',
+      'libharfbuzz.so.0': 'harfbuzz',
+      'libhyphen.so.0': 'hyphen',
+      'libicui18n.so.66': 'icu',
+      'libicuuc.so.66': 'icu',
+      'libjpeg.so.8': 'libjpeg-turbo',
+      'libnotify.so.4': 'libnotify',
+      'libnspr4.so': 'nspr',
+      'libnss3.so': 'nss',
+      'libnssutil3.so': 'nss',
+      'libOpenGL.so.0': 'libglnvd',
+      'libopenjp2.so.7': 'openjpeg2',
+      'libopus.so.0': 'opus',
+      'libpango-1.0.so.0': 'pango',
+      'libpangocairo-1.0.so.0': 'pango',
+      'libpangoft2-1.0.so.0': 'pango',
+      'libpng16.so.16': 'libpng',
+      'libsecret-1.so.0': 'libsecret',
+      'libsmime3.so': 'nss',
+      'libvpx.so.6': 'libvpx',
+      'libwayland-client.so.0': 'wayland',
+      'libwayland-egl.so.1': 'wayland',
+      'libwayland-server.so.0': 'wayland',
+      'libwebp.so.6': 'libwebp',
+      'libwebpdemux.so.2': 'libwebp',
+      'libwoff2dec.so.1.0.2': 'woff2',
+      'libX11-xcb.so.1': 'libx11',
+      'libX11.so.6': 'libx11',
+      'libxcb-dri3.so.0': 'libxcb',
+      'libxcb-shm.so.0': 'libxcb',
+      'libxcb.so.1': 'libxcb',
+      'libXcomposite.so.1': 'libxcomposite',
+      'libXcursor.so.1': 'libxcursor',
+      'libXdamage.so.1': 'libxdamage',
+      'libXext.so.6': 'libxext',
+      'libXfixes.so.3': 'libxfixes',
+      'libXi.so.6': 'libxi',
+      'libxkbcommon.so.0': 'libxkbcommon',
+      'libxml2.so.2': 'libxml2',
+      'libXrandr.so.2': 'libxrandr',
+      'libXrender.so.1': 'libxrender',
+      'libxslt.so.1': 'libxslt',
+      'libXt.so.6': 'libxt',
+      'libXtst.so.6': 'libxtst',
+      'libxshmfence.so.1': 'libxshmfence',
+      'libatomic.so.1': 'gcc-libs',
+      'libenchant-2.so.2': 'enchant',
+      'libevent-2.1.so.7': 'libevent',
+    },
+  },
   'ubuntu20.04-x64': {
     tools: [
       'xvfb',
@@ -88,7 +270,7 @@ export const deps: any = {
       'libxi6',
       'libxrender1',
       'libxt6',
-      'libxtst6'
+      'libxtst6',
     ],
     webkit: [
       'libenchant-2-2',
@@ -271,7 +453,7 @@ export const deps: any = {
       'libxext6',
       'libxfixes3',
       'libxkbcommon0',
-      'libxrandr2'
+      'libxrandr2',
     ],
     firefox: [
       'ffmpeg',
@@ -300,7 +482,7 @@ export const deps: any = {
       'libxi6',
       'libxrandr2',
       'libxrender1',
-      'libxtst6'
+      'libxtst6',
     ],
     webkit: [
       'libsoup-3.0-0',
@@ -490,7 +672,7 @@ export const deps: any = {
       'libxext6',
       'libxfixes3',
       'libxkbcommon0',
-      'libxrandr2'
+      'libxrandr2',
     ],
     firefox: [
       'libasound2t64',
@@ -516,7 +698,7 @@ export const deps: any = {
       'libxfixes3',
       'libxi6',
       'libxrandr2',
-      'libxrender1'
+      'libxrender1',
     ],
     webkit: [
       'gstreamer1.0-libav',
@@ -705,7 +887,7 @@ export const deps: any = {
       'libxext6',
       'libxfixes3',
       'libxkbcommon0',
-      'libxrandr2'
+      'libxrandr2',
     ],
     firefox: [
       'libasound2',
@@ -734,7 +916,7 @@ export const deps: any = {
       'libxi6',
       'libxrandr2',
       'libxrender1',
-      'libxtst6'
+      'libxtst6',
     ],
     webkit: [
       'gstreamer1.0-libav',
@@ -876,7 +1058,7 @@ export const deps: any = {
       'libXtst.so.6': 'libxtst6',
       'libatomic.so.1': 'libatomic1',
       'libevent-2.1.so.7': 'libevent-2.1-7',
-    }
+    },
   },
   'debian12-x64': {
     tools: [
@@ -913,7 +1095,7 @@ export const deps: any = {
       'libxext6',
       'libxfixes3',
       'libxkbcommon0',
-      'libxrandr2'
+      'libxrandr2',
     ],
     firefox: [
       'libasound2',
@@ -942,7 +1124,7 @@ export const deps: any = {
       'libxi6',
       'libxrandr2',
       'libxrender1',
-      'libxtst6'
+      'libxtst6',
     ],
     webkit: [
       'libsoup-3.0-0',
@@ -1031,7 +1213,7 @@ export const deps: any = {
       'libxkbcommon.so.0': 'libxkbcommon0',
       'libXrandr.so.2': 'libxrandr2',
       'libgtk-4.so.1': 'libgtk-4-1',
-    }
+    },
   },
   'debian13-x64': {
     tools: [
@@ -1068,7 +1250,7 @@ export const deps: any = {
       'libxext6',
       'libxfixes3',
       'libxkbcommon0',
-      'libxrandr2'
+      'libxrandr2',
     ],
     firefox: [
       'libasound2',
@@ -1097,7 +1279,7 @@ export const deps: any = {
       'libxi6',
       'libxrandr2',
       'libxrender1',
-      'libxtst6'
+      'libxtst6',
     ],
     webkit: [
       'libsoup-3.0-0',
@@ -1193,7 +1375,7 @@ export const deps: any = {
       'libxkbcommon.so.0': 'libxkbcommon0',
       'libXrandr.so.2': 'libxrandr2',
       'libgtk-4.so.1': 'libgtk-4-1',
-    }
+    },
   },
 };
 
