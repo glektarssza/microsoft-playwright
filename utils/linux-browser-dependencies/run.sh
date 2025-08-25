@@ -25,7 +25,7 @@ function cleanup() {
   rm -f "playwright.tar.gz"
 }
 
-trap "cleanup; cd $(pwd -P)" EXIT
+trap 'cleanup; cd $(pwd -P)' EXIT
 cd "$(dirname "$0")"
 
 # We rely on `./playwright-core.tar.gz` to download browsers into the docker
@@ -33,4 +33,3 @@ cd "$(dirname "$0")"
 node ../../utils/pack_package.js playwright-core ./playwright-core.tar.gz
 
 docker run --platform linux/amd64 -v $PWD:/root/hostfolder --rm -it "$1" /root/hostfolder/inside_docker/process.sh "$2"
-
