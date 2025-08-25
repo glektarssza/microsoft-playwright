@@ -299,7 +299,7 @@ async function executablesOrSharedLibraries(directoryPath: string): Promise<stri
   const allStats = await Promise.all(allPaths.map(aPath => fs.promises.stat(aPath)));
   const filePaths = allPaths.filter((aPath, index) => (allStats[index] as any).isFile());
 
-  const executablersOrLibraries = (await Promise.all(filePaths.map(async filePath => {
+  const executablesOrLibraries = (await Promise.all(filePaths.map(async filePath => {
     const basename = path.basename(filePath).toLowerCase();
     if (isSharedLib(basename))
       return filePath;
@@ -308,7 +308,7 @@ async function executablesOrSharedLibraries(directoryPath: string): Promise<stri
     return false;
   }))).filter(Boolean);
 
-  return executablersOrLibraries as string[];
+  return executablesOrLibraries as string[];
 }
 
 async function missingFileDependenciesWindows(sdkLanguage: string, filePath: string): Promise<Array<string>> {
