@@ -210,7 +210,7 @@ export async function validateDependenciesLinux(sdkLanguage: string, linuxLddDir
     ...(deps[hostPlatform]?.lib2package || {}),
     ...MANUAL_LIBRARY_TO_PACKAGE_NAME_UBUNTU,
   } : {};
-  // Translate missing dependencies to package names to install with apt.
+  // Translate missing dependencies to package names to install with the system package manager.
   for (const missingDep of missingDeps) {
     const packageName = libraryToPackageNameMapping[missingDep];
     if (packageName) {
