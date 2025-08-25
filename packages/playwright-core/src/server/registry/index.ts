@@ -95,6 +95,7 @@ type DownloadPaths = Record<HostPlatform, string | undefined>;
 const DOWNLOAD_PATHS: Record<BrowserName | InternalTool, DownloadPaths> = {
   'chromium': {
     '<unknown>': undefined,
+    'arch-linux': 'builds/chromium/%s/chromium-linux.zip',
     'ubuntu18.04-x64': undefined,
     'ubuntu20.04-x64': 'builds/chromium/%s/chromium-linux.zip',
     'ubuntu22.04-x64': 'builds/chromium/%s/chromium-linux.zip',
@@ -126,6 +127,7 @@ const DOWNLOAD_PATHS: Record<BrowserName | InternalTool, DownloadPaths> = {
   },
   'chromium-headless-shell': {
     '<unknown>': undefined,
+    'arch-linux': 'builds/chromium/%s/chromium-headless-shell-linux.zip',
     'ubuntu18.04-x64': undefined,
     'ubuntu20.04-x64': 'builds/chromium/%s/chromium-headless-shell-linux.zip',
     'ubuntu22.04-x64': 'builds/chromium/%s/chromium-headless-shell-linux.zip',
@@ -157,6 +159,7 @@ const DOWNLOAD_PATHS: Record<BrowserName | InternalTool, DownloadPaths> = {
   },
   'chromium-tip-of-tree': {
     '<unknown>': undefined,
+    'arch-linux': 'builds/chromium-tip-of-tree/%s/chromium-tip-of-tree-linux.zip',
     'ubuntu18.04-x64': undefined,
     'ubuntu20.04-x64': 'builds/chromium-tip-of-tree/%s/chromium-tip-of-tree-linux.zip',
     'ubuntu22.04-x64': 'builds/chromium-tip-of-tree/%s/chromium-tip-of-tree-linux.zip',
@@ -188,6 +191,7 @@ const DOWNLOAD_PATHS: Record<BrowserName | InternalTool, DownloadPaths> = {
   },
   'chromium-tip-of-tree-headless-shell': {
     '<unknown>': undefined,
+    'arch-linux': 'builds/chromium-tip-of-tree/%s/chromium-tip-of-tree-headless-shell-linux.zip',
     'ubuntu18.04-x64': undefined,
     'ubuntu20.04-x64': 'builds/chromium-tip-of-tree/%s/chromium-tip-of-tree-headless-shell-linux.zip',
     'ubuntu22.04-x64': 'builds/chromium-tip-of-tree/%s/chromium-tip-of-tree-headless-shell-linux.zip',
@@ -219,6 +223,7 @@ const DOWNLOAD_PATHS: Record<BrowserName | InternalTool, DownloadPaths> = {
   },
   'firefox': {
     '<unknown>': undefined,
+    'arch-linux': 'builds/firefox/%s/firefox-debian-13.zip',
     'ubuntu18.04-x64': undefined,
     'ubuntu20.04-x64': 'builds/firefox/%s/firefox-ubuntu-20.04.zip',
     'ubuntu22.04-x64': 'builds/firefox/%s/firefox-ubuntu-22.04.zip',
@@ -250,6 +255,7 @@ const DOWNLOAD_PATHS: Record<BrowserName | InternalTool, DownloadPaths> = {
   },
   'firefox-beta': {
     '<unknown>': undefined,
+    'arch-linux': 'builds/firefox-beta/%s/firefox-beta-debian-12.zip',
     'ubuntu18.04-x64': undefined,
     'ubuntu20.04-x64': 'builds/firefox-beta/%s/firefox-beta-ubuntu-20.04.zip',
     'ubuntu22.04-x64': 'builds/firefox-beta/%s/firefox-beta-ubuntu-22.04.zip',
@@ -281,6 +287,7 @@ const DOWNLOAD_PATHS: Record<BrowserName | InternalTool, DownloadPaths> = {
   },
   'webkit': {
     '<unknown>': undefined,
+    'arch-linux': 'builds/webkit/%s/webkit-debian-13.zip',
     'ubuntu18.04-x64': undefined,
     'ubuntu20.04-x64': 'builds/webkit/%s/webkit-ubuntu-20.04.zip',
     'ubuntu22.04-x64': 'builds/webkit/%s/webkit-ubuntu-22.04.zip',
@@ -312,6 +319,7 @@ const DOWNLOAD_PATHS: Record<BrowserName | InternalTool, DownloadPaths> = {
   },
   'ffmpeg': {
     '<unknown>': undefined,
+    'arch-linux': 'builds/ffmpeg/%s/ffmpeg-linux.zip',
     'ubuntu18.04-x64': undefined,
     'ubuntu20.04-x64': 'builds/ffmpeg/%s/ffmpeg-linux.zip',
     'ubuntu22.04-x64': 'builds/ffmpeg/%s/ffmpeg-linux.zip',
@@ -343,6 +351,7 @@ const DOWNLOAD_PATHS: Record<BrowserName | InternalTool, DownloadPaths> = {
   },
   'winldd': {
     '<unknown>': undefined,
+    'arch-linux': undefined,
     'ubuntu18.04-x64': undefined,
     'ubuntu20.04-x64': undefined,
     'ubuntu22.04-x64': undefined,
@@ -374,6 +383,7 @@ const DOWNLOAD_PATHS: Record<BrowserName | InternalTool, DownloadPaths> = {
   },
   'android': {
     '<unknown>': 'builds/android/%s/android.zip',
+    'arch-linux': 'builds/android/%s/android.zip',
     'ubuntu18.04-x64': undefined,
     'ubuntu20.04-x64': 'builds/android/%s/android.zip',
     'ubuntu22.04-x64': 'builds/android/%s/android.zip',
