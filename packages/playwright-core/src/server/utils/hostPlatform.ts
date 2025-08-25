@@ -34,6 +34,7 @@ export type HostPlatform = 'win64' |
                            'debian11-x64' | 'debian11-arm64' |
                            'debian12-x64' | 'debian12-arm64' |
                            'debian13-x64' | 'debian13-arm64' |
+                           'arch-linux' |
                            '<unknown>';
 
 function calculatePlatform(): { hostPlatform: HostPlatform, isOfficiallySupportedPlatform: boolean } {
@@ -110,6 +111,9 @@ function calculatePlatform(): { hostPlatform: HostPlatform, isOfficiallySupporte
       // they never include a numeric version entry in /etc/os-release.
       if (distroInfo?.version === '')
         return { hostPlatform: ('debian13' + archSuffix) as HostPlatform, isOfficiallySupportedPlatform };
+    }
+    if (distroInfo?.id === 'arch') {
+      return { hostPlatform: 'arch-linux', isOfficiallySupportedPlatform: true };
     }
     return { hostPlatform: ('ubuntu20.04' + archSuffix) as HostPlatform, isOfficiallySupportedPlatform: false };
   }
