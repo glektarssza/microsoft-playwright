@@ -67,6 +67,7 @@ const copyFiles = [];
 const watchMode = process.argv.slice(2).includes('--watch');
 const withSourceMaps = watchMode;
 const disableInstall = process.argv.slice(2).includes('--disable-install');
+const explicitInstall = process.argv.slice(2).includes("--install-browsers");
 const ROOT = path.join(__dirname, '..', '..');
 
 /**
@@ -650,6 +651,15 @@ if (watchMode && !disableInstall) {
     inputs: ['packages/playwright-core/browsers.json'],
     command: 'npx',
     args: ['playwright', 'install'],
+  });
+}
+
+if (explicitInstall) {
+  // Keep browser installs up to date.
+  onChanges.push({
+    inputs: ["packages/playwright-core/browsers.json"],
+    command: "npx",
+    args: ["playwright", "install"],
   });
 }
 
