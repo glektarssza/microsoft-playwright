@@ -106,11 +106,19 @@ export async function installDependenciesLinux(targets: Set<DependencyGroup>, dr
   if (!dryRun)
     console.log(`Installing dependencies...`);  // eslint-disable-line no-console
   const commands: string[] = [];
-  commands.push('apt-get update');
-  commands.push(['apt-get', 'install', '-y', '--no-install-recommends',
-    ...uniqueLibraries,
-  ].join(' '));
-  const { command, args, elevatedPermissions } = await transformCommandsForRoot(commands);
+  switch (platform) {
+    case 'arch-linux':
+      commands.push('pacman -Sy');
+      commands.push(['pacman', '-S', '--needed', ...uniqueLibraries].join(' '));
+      break;
+    default:
+      commands.push('apt-get update');
+      commands.push(['apt-get', 'install', '-y', '--no-install-recommends',
+        ...uniqueLibraries,
+      ].join(' '));
+      break;
+  }
+  const { command, args, elevatedPermissions } = await transformCommandsForRoot(commands);
   if (dryRun) {
     console.log(`${command} ${quoteProcessArgs(args).join(' ')}`); // eslint-disable-line no-console
     return;
