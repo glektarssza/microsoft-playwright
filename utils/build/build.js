@@ -175,7 +175,9 @@ async function runWatch() {
         clearTimeout(timeout);
       timeout = setTimeout(callback, 500);
     };
-    chokidar.watch([...paths, ...mustExist, onChange.script].filter(Boolean).map(filePath)).on('all', reschedule);
+    chokidar.watch(('script' in onChange ?
+      [...paths, ...mustExist, onChange.script] :
+      [...paths, ...mustExist]).filter(Boolean).map(filePath)).on('all', reschedule);
     callback();
   }
 
