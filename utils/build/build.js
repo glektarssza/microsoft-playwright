@@ -387,7 +387,11 @@ class EsbuildStep extends Step {
     this._context = await context(this._options);
     disposables.push(() => this._context?.dispose());
 
-    const watcher = chokidar.watch(this._options.entryPoints);
+    if (!this._options.entryPoints)
+      return;
+    const watcher = chokidar.watch(Array.isArray(this._options.entryPoints) ?
+      this._options.entryPoints.map((e) => typeof e === 'string' ? e : e.in) :
+      Object.values(this._options.entryPoints));
     await new Promise(x => watcher.once('ready', x));
     watcher.on('all', () => this._rebuild());
 
@@ -415,7 +419,12 @@ class EsbuildStep extends Step {
   }
 
   _relativeEntryPoints() {
-    return this._options.entryPoints.map(e => path.relative(ROOT, e));
+    if (!this._options.entryPoints)
+      return [];
+    return Array.isArray(this._options.entryPoints)
+      ? this._options.entryPoints.map((e) => (typeof e === "string" ? e : e.in))
+      : Object.values(this._options.entryPoints)
+        .map(e => path.relative(ROOT, e));
   }
 }
 
