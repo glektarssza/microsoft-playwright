@@ -34,27 +34,25 @@ const { build, context } = require('esbuild');
 
 /**
  * @typedef {{
- *   inputs: string[],
- *   mustExist?: string[],
- *   cwd?: string,
+ *  inputs: string[];
+ *  mustExist?: string[];
+ *  cwd?: string;
  * }} BaseOnChange
  */
 
 /**
  * @typedef {BaseOnChange & {
- *   command: string,
- *   args?: string[],
+ *  command: string;
+ *  args?: string[];
  * }} CommandOnChange
  */
 
 /**
- * @typedef {BaseOnChange & {
- *   script: string,
- * }} ScriptOnChange
+ * @typedef {BaseOnChange & {script: string}} ScriptOnChange
  */
 
 /**
- * @typedef {CommandOnChange|ScriptOnChange} OnChange
+ * @typedef {ScriptOnChange|CommandOnChange} OnChange
  */
 
 /** @type {(() => void)[]} */
@@ -161,6 +159,7 @@ async function runWatch() {
   function runOnChange(onChange) {
     const paths = onChange.inputs;
     const mustExist = onChange.mustExist || [];
+    /** @type {NodeJS.Timeout|undefined} */
     let timeout;
     function callback() {
       timeout = undefined;
@@ -360,7 +359,7 @@ steps.push(new ProgramStep({
 }));
 
 class EsbuildStep extends Step {
-  /** @type {import('esbuild').BuildOptions} */
+  /** @param {import('esbuild').BuildOptions} options */
   constructor(options) {
     // Starting esbuild steps in parallel showed longer overall time.
     super({ concurrent: false });
@@ -419,6 +418,7 @@ class EsbuildStep extends Step {
 }
 
 class CustomCallbackStep extends Step {
+  /** @param {Function} callback */
   constructor(callback) {
     super({ concurrent: false });
     this._callback = callback;
@@ -459,6 +459,7 @@ function copyXdgOpen() {
 // Copy xdg-open after bundles 'npm ci' has finished.
 steps.push(new CustomCallbackStep(copyXdgOpen));
 
+/** @param {string} p */
 function pkgNameFromPath(p) {
   const i = p.split(path.sep);
   const nm = i.lastIndexOf('node_modules');
@@ -470,6 +471,7 @@ function pkgNameFromPath(p) {
 
 const pkgSizePlugin = {
   name: 'pkg-size',
+  /** @param {import('esbuild').PluginBuild} build */
   setup(build) {
     build.onEnd(async (result) => {
       if (!result.metafile) return;
