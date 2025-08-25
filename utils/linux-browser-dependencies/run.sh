@@ -22,7 +22,7 @@ if [[ $# == 0 ]]; then
 fi
 
 function cleanup() {
-  rm -f "playwright.tar.gz"
+  rm -f "playwright-core.tar.gz"
 }
 
 trap 'cleanup; cd $(pwd -P)' EXIT
