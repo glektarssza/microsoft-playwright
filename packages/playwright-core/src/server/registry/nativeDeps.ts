@@ -20,6 +20,20 @@
 
 export const deps: any = {
   'arch-linux': {
+    tools: [
+      'extra/xorg-server-xvfb',
+      'extra/noto-fonts-emoji',
+      'extra/fontconfig',
+      'extra/freetype2',
+      // 'ttf-unifont', <- AUR package, so not official yet
+      'xorg-fonts-cyrillic',
+      // 'xfonts-scalable', <- No comparable package exists
+      'ttf-liberation',
+      // 'fonts-ipafont-gothic', <- No comparable package exists
+      'extra/wqy-zenhei',
+      // 'fonts-tlwg-loma-otf', <- No comparable package exists
+      'extra/ttf-ubuntu-font-family',
+    ],
     chromium: [
       'core/nspr',
       'core/nss',
