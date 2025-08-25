@@ -191,6 +191,13 @@ const DL_OPEN_LIBRARIES = {
   `);
 })();
 
+async function determineOSType() {
+  const osReleaseContents = await readFileAsync('/etc/os-release', 'utf-8');
+  const osRelease = new Map(osReleaseContents.split('\n')
+    .map((line) => line.split('=')));
+  return osRelease.get('ID');
+}
+
 function pickPackage(library, packages) {
   // Step 1: try to filter out debug, test and dev packages.
   packages = packages.filter(package => !package.endsWith('-dbg') && !package.endsWith('-test') && !package.endsWith('-dev') && !package.endsWith('-mesa'));
@@ -205,10 +212,36 @@ function pickPackage(library, packages) {
 }
 
 async function findPackages(libraryName) {
-  const {stdout} = await runCommand('apt-file', ['search', libraryName]);
+  const osType = await determineOSType();
+  let pacMngr = '';
+  let pacMngrArgs = [];
+  switch (osType) {
+    case 'arch':
+      pacMngr = 'pacman';
+      pacMngrArgs.push('-Fx');
+      pacMngrArgs.push(`/${libraryName}$`);
+      break;
+    default:
+      pacMngr = 'apt-file';
+      pacMngrArgs.push('search');
+      pacMngrArgs.push(libraryName);
+      break;
+  }
+  pacMngrArgs.push(libraryName);
+  const {stdout} = await runCommand(pacMngr, pacMngrArgs);
   if (!stdout.trim())
     return [];
-  const libs = stdout.trim().split('\n').map(line => line.split(':')[0]);
+  const libs = [];
+  switch (osType) {
+    case 'arch':
+      libs.push(...stdout.trim().split('\n')
+        .filter(line => line.includes('owned by'))
+        .map(line => line.split(/\s+/).at(-2)));
+      break;
+    default:
+      libs.push(...stdout.trim().split('\n').map(line => line.split(':')[0]));
+      break;
+  }
   return [...new Set(libs)];
 }
 
