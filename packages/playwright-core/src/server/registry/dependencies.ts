@@ -256,6 +256,18 @@ export async function validateDependenciesLinux(sdkLanguage: string, linuxLddDir
       `<3 Playwright Team`,
     ]);
   } else if (missingPackages.size && !missingDeps.size) {
+    let pacMngr = '';
+    let pacMngrInstall = '';
+    switch (hostPlatform) {
+      case 'arch-linux':
+        pacMngr = 'pacman';
+        pacMngrInstall = '-S --needed';
+        break;
+      default:
+        pacMngr = 'apt';
+        pacMngrInstall = 'install';
+        break;
+    }
     // Only known dependencies are missing for browsers.
     // Suggest installation with a Playwright CLI.
     errorLines.push(...[
@@ -263,8 +275,8 @@ export async function validateDependenciesLinux(sdkLanguage: string, linuxLddDir
       ``,
       `    ${maybeSudo}${buildPlaywrightCLICommand(sdkLanguage, 'install-deps')}`,
       ``,
-      `Alternatively, use apt:`,
-      `    ${maybeSudo}apt-get install ${[...missingPackages].join('\\\n        ')}`,
+      `Alternatively, use ${pacMngr}:`,
+      `    ${maybeSudo}${pacMngr} ${pacMngrInstall} ${[...missingPackages].join('\\\n        ')}`,
       ``,
       `<3 Playwright Team`,
     ]);
